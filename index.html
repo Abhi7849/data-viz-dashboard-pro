@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Viz Dashboard Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📊 Data Viz Dashboard Pro</h1>
+  <p>Upload a CSV — get auto charts, correlations, outliers and a report. 100% in your browser, no data leaves your device.</p>
+</header>
+
+<section class="card controls">
+  <label class="upload">
+    <input type="file" id="fileInput" accept=".csv,text/csv">
+    <span>⬆ Upload CSV</span>
+  </label>
+  <button id="sampleBtn" type="button">Try sample data</button>
+  <span id="fileInfo" class="muted">No file yet</span>
+</section>
+
+<section class="card" id="pasteCard">
+  <details>
+    <summary>…or paste CSV text</summary>
+    <textarea id="pasteArea" rows="6" placeholder="name,age,score&#10;Asha,21,88"></textarea>
+    <button id="pasteBtn" type="button">Analyse pasted CSV</button>
+  </details>
+</section>
+
+<main id="dashboard" hidden>
+  <section class="card">
+    <h2>💡 Auto insights</h2>
+    <ul id="insights"></ul>
+    <div class="exports">
+      <button id="exportHtml" type="button">⬇ Export HTML report</button>
+      <button id="exportJson" type="button">⬇ Export JSON summary</button>
+      <button id="exportPng" type="button">⬇ Download main chart PNG</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎛 Chart builder</h2>
+    <div class="row">
+      <label>Chart
+        <select id="chartType">
+          <option value="bar">Bar (grouped)</option>
+          <option value="line">Line</option>
+          <option value="scatter">Scatter + trend</option>
+          <option value="histogram">Histogram</option>
+          <option value="pie">Pie (share)</option>
+        </select>
+      </label>
+      <label>X / Group <select id="xCol"></select></label>
+      <label>Y / Value <select id="yCol"></select></label>
+      <label>Aggregate
+        <select id="agg">
+          <option value="mean">Mean</option>
+          <option value="sum">Sum</option>
+          <option value="count">Count</option>
+          <option value="max">Max</option>
+          <option value="min">Min</option>
+        </select>
+      </label>
+    </div>
+    <canvas id="mainChart" width="900" height="420"></canvas>
+    <p id="chartNote" class="muted"></p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>🔥 Correlation heatmap</h2>
+      <div id="heatmap" class="scroll"></div>
+    </div>
+    <div class="card">
+      <h2>🔍 Outliers (IQR rule)</h2>
+      <div id="outliers" class="scroll"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧾 Column profile</h2>
+    <div id="profile" class="scroll"></div>
+  </section>
+
+  <section class="card">
+    <h2>👀 Data preview</h2>
+    <div id="preview" class="scroll"></div>
+  </section>
+</main>
+
+<footer>Built with vanilla JS + Canvas — no libraries, no tracking.</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
